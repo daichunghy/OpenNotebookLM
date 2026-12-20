@@ -209,7 +209,11 @@ export default function ConversationList({
                                 // Let Escape cancel a candidate or edit without dismissing the drawer.
                                 if (e.key === 'Escape') e.stopPropagation();
                                 if (e.nativeEvent.isComposing) return;
-                                if (e.key === 'Enter') handleSaveEdit();
+                                if (e.key === 'Enter') {
+                                  // Saving can focus Rename before this Enter's default action runs.
+                                  e.preventDefault();
+                                  handleSaveEdit();
+                                }
                                 if (e.key === 'Escape') finishEdit();
                               }}
                               className="min-w-0 flex-1 px-2 py-1 text-xs bg-[var(--card)] border border-[var(--input)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--ring)]"
